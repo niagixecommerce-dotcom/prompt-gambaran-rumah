@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIAGIX — Studio Lakaran Model AI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #020617;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+    .logo {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #22d3ee, #2563eb);
+      color: #020617;
+      font-weight: 900;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .sub { font-size: 13px; color: #94a3b8; margin-bottom: 24px; line-height: 1.5; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      border: 1px solid #334155;
+      background: #020617;
+      color: #cbd5e1;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+    .dot.ok { background: #10b981; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #06b6d4, #2563eb);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      margin-bottom: 16px;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .steps {
+      text-align: left;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+    .steps strong { color: #38bdf8; }
+    code {
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      color: #fbbf24;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">NX</div>
+    <h1>NIAGIX — Studio Lakaran AI</h1>
+    <p class="sub">Sistem lakaran model rumah, bangunan &amp; ruangan berasaskan ukuran dan jenis barangan.</p>
+
+    <div class="status" id="statusBadge">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Menyemak pelayan tempatan (localhost:3010)...</span>
+    </div>
+
+    <a href="http://localhost:3010" class="btn" id="openBtn">
+      Buka NIAGIX Studio (localhost:3010)
+    </a>
+
+    <div class="steps">
+      <strong>Cara Pantas Membuka:</strong><br />
+      1. Klik dua kali fail <code>Buka NIAGIX.bat</code> di dalam folder ini untuk menghidupkan pelayan secara automatik.<br />
+      2. Atau jalankan <code>npm.cmd run dev</code> di dalam folder <code>niagix-lakaran</code>.<br />
+      3. Jika pelayan sudah aktif, halaman ini akan terus membuka aplikasi.
+    </div>
+  </div>
+
+  <script>
+    const dot = document.getElementById('statusDot');
+    const text = document.getElementById('statusText');
+
+    async function checkServer() {
+      try {
+        await fetch('http://localhost:3010', { mode: 'no-cors' });
+        dot.classList.add('ok');
+        text.textContent = 'Pelayan aktif! Mengalihkan ke NIAGIX Studio...';
+        setTimeout(() => {
+          window.location.href = 'http://localhost:3010';
+        }, 700);
+      } catch {
+        dot.classList.remove('ok');
+        text.textContent = 'Pelayan belum dihidupkan. Jalankan Buka NIAGIX.bat dahulu.';
+      }
+    }
+
+    checkServer();
+    setInterval(checkServer, 3000);
+  </script>
+</body>
+</html>
